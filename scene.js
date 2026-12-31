@@ -96,7 +96,7 @@ function paint(){
 }
 function loop(now){
  raf=0;if(!seen||document.hidden)return;
- const dt=Math.min(.06,(now-last)/1000);
+ const dt=Math.min(.25,(now-last)/1000);
  if(dt>=.03||s!==goal){last=now;c+=dt;s=goal>s?Math.min(goal,s+dt):Math.max(goal,s-dt*2);paint()}
  raf=requestAnimationFrame(loop);
 }
