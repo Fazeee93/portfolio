@@ -5,6 +5,7 @@ function setLang(l,save){
   document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.set===l));
   document.querySelectorAll("img[data-en]").forEach(i=>i.alt=i.dataset[l]);
   document.querySelectorAll("button[data-v]").forEach(b=>b.setAttribute("aria-label",b.dataset[l]));
+  if(window.repaint)repaint();
   if(save)history.replaceState(0,"","?lang="+l+location.hash);
 }
 document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>setLang(b.dataset.set,true));
